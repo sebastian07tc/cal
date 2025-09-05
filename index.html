@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora</title>
+  <link rel="style" href="styles.css">
+</head>
+<body>
+  <div class="calculadora">
+    <input type="text" id="pantalla" class="pantalla" readonly>
+    <div class="botones">
+      <div class="fila">
+        <button onclick="agregar('7')">7</button>
+        <button onclick="agregar('8')">8</button>
+        <button onclick="agregar('9')">9</button>
+        <button onclick="agregar('/')">/</button>
+      </div>
+      <div class="fila">
+        <button onclick="agregar('4')">4</button>
+        <button onclick="agregar('5')">5</button>
+        <button onclick="agregar('6')">6</button>
+        <button onclick="agregar('*')">*</button>
+      </div>
+      <div class="fila">
+        <button onclick="agregar('1')">1</button>
+        <button onclick="agregar('2')">2</button>
+        <button onclick="agregar('3')">3</button>
+        <button onclick="agregar('-')">-</button>
+      </div>
+      <div class="fila">
+        <button onclick="agregar('0')">0</button>
+        <button onclick="agregar('.')">.</button>
+        <button onclick="calcular('=')">=</button>
+        <button onclick="agregar('+')">+</button>
+      </div>
+      <div class="fila">
+        <button onclick="borrarTodo()" style="width: 100%;">C</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pantalla = document.getElementById('pantalla');
+
+    function agregar(valor) {
+      pantalla.value += valor;
+    }
+
+    function calcular() {
+      try {
+        pantalla.value = eval(pantalla.value);
+      } catch (error) {
+        pantalla.value = "Error";
+      }
+    }
+
+    function borrarTodo() {
+      pantalla.value = '';
+    }
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 50px;
+      background-color: #ffffff;
+      display: flex;
+      justify-content: center;
+    }
+
+    .calculadora {
+      background: rgb(255, 0, 0);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 220px;
+    }
+
+    .pantalla {
+      width: 100%;
+      height: 40px;
+      text-align: right;
+      margin-bottom: 10px;
+      font-size: 20px;
+      padding: 5px;
+      box-sizing: border-box;
+    }
+
+    .botones button {
+      width: 50px;
+      height: 50px;
+      margin: 5px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .fila {
+      display: flex;
+      justify-content: space-between;
+      border-radius: 20px;
+    }
+  </style>
+</body>
+</html>
